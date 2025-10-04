@@ -1,0 +1,27 @@
+spring:
+  cloud:
+    stream:
+      kafka:
+        binder:
+          brokers: localhost:9092
+      bindings:
+        pageEvents-out-0:  # For StreamBridge in controller
+          destination: page-events
+          content-type: application/json
+        pageEventSupplier-out-0:  # For supplier output
+          destination: page-events
+          content-type: application/json
+        pageEventConsumer-in-0:  # For consumer input
+          destination: page-events
+          content-type: application/json
+          group: consumer-group  # Optional: for consumer group
+        kStream-in-0:  # For function input
+          destination: page-events
+          content-type: application/json
+        kStream-out-0:  # For function output (if needed)
+          destination: processed-events
+          content-type: application/json
+      poller:
+        fixed-delay: 1000  # Poll supplier every 1 second
+      function:
+        definition: pageEventConsumer;pageEventSupplier;kStream  # Define all functions
